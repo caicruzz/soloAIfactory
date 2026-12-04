@@ -1,5 +1,7 @@
 # soloAIfactory
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Run a whole AI software factory as a team of one.** A line of specialized agents designs, plans, builds and inspects your software in [Claude Code](https://claude.com/claude-code), [Cursor](https://cursor.com) and [OpenCode](https://opencode.ai), with human quality gates between every stage.
 
 You bring the requirements and make the calls at each gate. The factory turns them into a Design Doc, red-teams it, breaks it into testable work, builds each piece, and puts every piece through parallel review and verification before it reaches you. The agents and **Agent Skills** ship ready to use for each supported harness in `.ai-factory/harnesses/`, and your AI agent installs them by following [`install-factory-instructions.md`](install-factory-instructions.md) (see [Supported tools](#-supported-tools)).
@@ -250,6 +252,7 @@ Things to know: in Claude Code cloud sessions `gh pr create` doesn't work, so th
     opencode/
       plugins/factory-context/     # Optional context handoff plugin (OpenCode V2)
   config.md                        # Project-specific configuration
+  LICENSE                          # Installed copy of the MIT notice (written by the installer)
   templates/                       # Output format templates
     design.md                      # Design Doc template
     evaluation.md                  # Evaluator report template
@@ -493,10 +496,18 @@ The factory's procedure (paths, Evaluator, Planner, build loop, human quality ga
 
 ## 🩺 Troubleshooting
 
-For a clean reinstall, ask your agent to follow [`install-factory-instructions.md`](install-factory-instructions.md) again. It replaces only `factory-*` agents and skills (asking first about any you changed), leaves your own agents and skills alone, never overwrites `.ai-factory/config.md` or `.ai-factory/state/projects/`, and offers to update templates that differ from the factory copy.
+For a clean reinstall, ask your agent to follow [`install-factory-instructions.md`](install-factory-instructions.md) again. It replaces only `factory-*` agents and skills (asking first about any you changed), leaves your own agents and skills alone, never overwrites `.ai-factory/config.md` or `.ai-factory/state/projects/`, offers to update templates that differ from the factory copy, and refreshes `.ai-factory/LICENSE`.
 
 If the agents or skills don't show up after installing, restart the harness; most only scan their folders at startup.
 
 ## 🙏 Acknowledgments
 
 Built on [Agent Skills](https://agentskills.io) and subagents in [Claude Code](https://code.claude.com/docs/en/sub-agents), [Cursor](https://cursor.com/docs/subagents) and [OpenCode](https://opencode.ai/docs/agents/), using the orchestrator pattern with context isolation.
+
+## 📄 License
+
+Solo AI Factory is released under the [MIT License](LICENSE). You can use, copy, modify, and redistribute it for any purpose, including commercial work.
+
+The one condition is that copies or substantial portions of the factory keep the copyright notice and license text from [`LICENSE`](LICENSE). The installer handles this for you by copying it to `.ai-factory/LICENSE` in every project it installs into, so keep that file alongside the installed agents and skills.
+
+Beyond that, a mention is very much appreciated: if the factory helps you ship something, a link back to [Solo AI Factory](https://github.com/caicruzz/soloAIfactory) in your README, docs, or post goes a long way.
