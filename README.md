@@ -252,6 +252,7 @@ Things to know: in Claude Code cloud sessions `gh pr create` doesn't work, so th
     opencode/
       plugins/factory-context/     # Optional context handoff plugin (OpenCode V2)
   config.md                        # Project-specific configuration
+  LICENSE                          # Installed copy of the MIT notice (written by the installer)
   templates/                       # Output format templates
     design.md                      # Design Doc template
     evaluation.md                  # Evaluator report template
@@ -495,7 +496,7 @@ The factory's procedure (paths, Evaluator, Planner, build loop, human quality ga
 
 ## 🩺 Troubleshooting
 
-For a clean reinstall, ask your agent to follow [`install-factory-instructions.md`](install-factory-instructions.md) again. It replaces only `factory-*` agents and skills (asking first about any you changed), leaves your own agents and skills alone, never overwrites `.ai-factory/config.md` or `.ai-factory/state/projects/`, and offers to update templates that differ from the factory copy.
+For a clean reinstall, ask your agent to follow [`install-factory-instructions.md`](install-factory-instructions.md) again. It replaces only `factory-*` agents and skills (asking first about any you changed), leaves your own agents and skills alone, never overwrites `.ai-factory/config.md` or `.ai-factory/state/projects/`, offers to update templates that differ from the factory copy, and refreshes `.ai-factory/LICENSE`.
 
 If the agents or skills don't show up after installing, restart the harness; most only scan their folders at startup.
 
@@ -507,6 +508,6 @@ Built on [Agent Skills](https://agentskills.io) and subagents in [Claude Code](h
 
 Solo AI Factory is released under the [MIT License](LICENSE). You can use, copy, modify, and redistribute it for any purpose, including commercial work.
 
-The one condition is that copies or substantial portions of the factory keep the copyright notice and license text from [`LICENSE`](LICENSE).
+The one condition is that copies or substantial portions of the factory keep the copyright notice and license text from [`LICENSE`](LICENSE). The installer handles this for you by copying it to `.ai-factory/LICENSE` in every project it installs into, so keep that file alongside the installed agents and skills.
 
 Beyond that, a mention is very much appreciated: if the factory helps you ship something, a link back to [Solo AI Factory](https://github.com/caicruzz/soloAIfactory) in your README, docs, or post goes a long way.

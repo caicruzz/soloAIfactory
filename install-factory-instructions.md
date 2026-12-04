@@ -63,6 +63,12 @@ copy without overwriting anything that already exists:
 - `<factory>/.ai-factory/config.md` to `.ai-factory/config.md`
 - `<factory>/.ai-factory/templates/` to `.ai-factory/templates/`
 
+Also copy `<factory>/LICENSE` to `.ai-factory/LICENSE`. The factory is MIT
+licensed, and MIT requires its copyright and license notice to travel with the
+copied agents, skills and templates. This file is the factory's, not the
+user's: if it already exists and differs, replace it without asking. Do this
+for both scopes, since the shared files always go into the project.
+
 Do not create `.ai-factory/state/`: the factory skills create it on first use
 as a git worktree of the state branch (`config.md` → `## State` →
 `state_branch`, default `factory-state`), which needs the folder to be missing
@@ -107,5 +113,7 @@ Tell the user what you installed and where, and what you skipped because it
 already existed. For skipped `templates/` files, list the ones that differ from
 the factory copy and offer to update them (a reinstall otherwise keeps stale
 templates). Never update `config.md` this way; it holds the user's settings.
-Remind the user to edit `.ai-factory/config.md` for their stack. Delete the
+Mention that `.ai-factory/LICENSE` holds the factory's MIT notice and should
+stay with the installed files. Remind the user to edit `.ai-factory/config.md`
+for their stack. Delete the
 temporary clone if you made one.
